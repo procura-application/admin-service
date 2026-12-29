@@ -25,10 +25,7 @@ import com.eprocurement.admin.common.exceptions.DuplicateResourceException;
 import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -940,6 +937,12 @@ public class MasterService {
 				: deliveryLocationRepository.findAll(pageable);
 		return new PageImpl<>(deliveryLocationMapper.toDtoList(locations.getContent()),
 				locations.getPageable(), locations.getTotalElements());
+	}
+
+	public List<BusinessUnitResponseDto> getActiveBusinessUnitList(){
+		List<BusinessUnit> businessUnitList = businessUnitRepository.findByStatusOrderByCreatedDateDesc(CommonStatusEnum.ACTIVE);
+        return businessUnitMapper.toDtoList(businessUnitList);
+
 	}
 
 }

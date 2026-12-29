@@ -4,6 +4,7 @@ import com.eprocurement.admin.common.dto.PageRequestDto;
 import com.eprocurement.admin.masters.dto.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,8 @@ import com.eprocurement.admin.masters.service.MasterService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/masters/")
@@ -391,4 +394,15 @@ public class MastersController {
 	}
 
 
+	@GetMapping("active-business-unit")
+	public ResponseEntity<ApiResponse<List<BusinessUnitResponseDto>>> getActiveBusinessUnitList(){
+			ApiResponse<List<BusinessUnitResponseDto>> apiResponse = ApiResponse.<List<BusinessUnitResponseDto>>builder()
+					.data(masterService.getActiveBusinessUnitList())
+					.status(HttpStatus.OK.value())
+					.errorList(null)
+					.message("Business Units Retrieved Successfully")
+					.build();
+
+			return ResponseEntity.ok(apiResponse);
+	}
 }

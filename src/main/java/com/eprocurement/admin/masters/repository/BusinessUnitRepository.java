@@ -1,7 +1,9 @@
 package com.eprocurement.admin.masters.repository;
 
+import java.util.List;
 import java.util.Optional;
 
+import com.eprocurement.admin.common.utils.CommonStatusEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.eprocurement.admin.masters.entity.BusinessUnit;
@@ -19,5 +21,6 @@ public interface BusinessUnitRepository extends JpaRepository<BusinessUnit, Stri
 
 	@Query(nativeQuery = true,value = "select nextval('masters.business_unit_code_seq')")
 	public Long getBusinessUnitCodeSeq();
+	public List<BusinessUnit> findByStatusOrderByCreatedDateDesc(CommonStatusEnum status);
 
 }
